@@ -1,0 +1,31 @@
+<html>
+<head>
+  <title>Event QR Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <h1>QR Scanner</h1>
+  <div id="reader" style="width:300px;"></div>
+  <script>
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbxr2yAHXiDFXMstNr0Waw5zrVjSGZY9Lqjk97aqH29pIsmSlTs1wDNxTqh5yXeGYDGN/exec"; 
+
+    function sendScan(ticket) {
+      fetch(webAppUrl, {
+        method: "POST",
+        body: JSON.stringify({
+          ticket: ticket,
+          device: "Gate1" // change for each device if you want
+        })
+      });
+    }
+
+    function onScanSuccess(decodedText) {
+      alert("Scanned: " + decodedText);
+      sendScan(decodedText);
+    }
+
+    let scanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+    scanner.render(onScanSuccess);
+  </script>
+</body>
+</html>
